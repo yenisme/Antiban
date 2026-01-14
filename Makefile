@@ -1,20 +1,14 @@
-# Target iOS và kiến trúc (arm64 cho các máy đời mới)
-TARGET = iphone:clang:latest:14.0
-ARCHS = arm64
+export THEOS=/home/codespace/theos
+ARCHS = arm64 arm64e
+TARGET := iphone:clang:latest:14.0
+INSTALL_TARGET_PROCESSES = kgame
 
 include $(THEOS)/makefiles/common.mk
 
-# Đổi tên thành Library thay vì Tweak
-LIBRARY_NAME = AntibanKhongManhYen
+TWEAK_NAME = UnityFramework_Patch
 
-# Các file nguồn
-AntibanKhongManhYen_FILES = Tweak.x
+# Đổi tên file .xm cho đồng bộ
+UnityFramework_Patch_FILES = Tweak.xm
+UnityFramework_Patch_FRAMEWORKS = UIKit Foundation CoreGraphics QuartzCore
 
-# Cờ biên dịch
-AntibanKhongManhYen_CFLAGS = -fobjc-arc
-
-# Các framework cần thiết của Apple
-AntibanKhongManhYen_FRAMEWORKS = UIKit Foundation CoreGraphics
-
-# Dòng này quan trọng: build ra library
-include $(THEOS_MAKE_PATH)/library.mk
+include $(THEOS_MAKE_PATH)/tweak.mk

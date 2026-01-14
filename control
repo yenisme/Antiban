@@ -1,0 +1,9 @@
+Package: com.yenhacker.unitypatch
+Name: UnityFramework Patch
+Depends: mobilesubstrate
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Hệ thống vá lỗi UnityFramework - Version 4.0.1
+Maintainer: Yên Hacker
+Author: Yên Hacker
+Section: Tweaks
